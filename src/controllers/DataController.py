@@ -7,7 +7,9 @@ import re
 class DataController(BaseController):
     def __init__(self):
         super().__init__()
+        
         self.size_scale = 1048576  # Convert MB to Bytes
+    
     def validate_uploaded_file(self, file: UploadFile) -> bool:
         
         if file.content_type not in self.app_settings.FILE_ALLOWED_TYPES:

@@ -2,7 +2,6 @@ import os
 from helpers.config import get_settings, Settings
 import random
 import string
-import re
 class BaseController:
     
     def __init__(self):
