@@ -3,8 +3,8 @@ from .ProjectController import ProjectController
 import os
 from langchain_community.document_loaders import TextLoader
 from langchain_community.document_loaders import PyMuPDFLoader
-from langchain_text_splitter import RecursiveCharacterTextSplitter
-from models import ProcessingEnum
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from models.enums import ProcessingEnum
 
 class ProcessController(BaseController):
     def __init__(self,project_id: str):
@@ -13,7 +13,8 @@ class ProcessController(BaseController):
         self.project_path = ProjectController().get_project_path(project_id=project_id)
      
     def get_file_extension(self, file_id: str) -> str:
-        return os.path.splitext(file_id)[-1]  
+        return os.path.splitext(file_id)[-1].lower().replace(".", "")
+  
 
     def get_loader(self, file_id: str):
         file_path = os.path.join(self.project_path, file_id)
