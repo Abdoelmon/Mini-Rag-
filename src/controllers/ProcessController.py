@@ -9,6 +9,7 @@ from models.enums import ProcessingEnum
 class ProcessController(BaseController):
     def __init__(self,project_id: str):
         super().__init__()
+        
         self.project_id = project_id
         self.project_path = ProjectController().get_project_path(project_id=project_id)
      
@@ -17,8 +18,13 @@ class ProcessController(BaseController):
   
 
     def get_loader(self, file_id: str):
+        
         file_path = os.path.join(self.project_path, file_id)
         file_ex = self.get_file_extension(file_id=file_id)
+       
+        if not os.path.exists(file_path):
+            return None
+        
         if file_ex == ProcessingEnum.TEXT.value:
             return TextLoader(file_path, encoding='utf-8')
         elif file_ex == ProcessingEnum.PDF.value:
@@ -28,9 +34,11 @@ class ProcessController(BaseController):
     
     def get_file_conntent(self, file_id: str):
         loader = self.get_loader(file_id=file_id)
-        documents = loader.load()
-        return documents
-    
+        if loader:
+            documents = loader.load()
+            return documents
+        return None
+
     def process_file_content(self, file_content : list,file_id: str, chunk_size: int=100,
                              overlap_size: int=20):
         text_splitter = RecursiveCharacterTextSplitter(
