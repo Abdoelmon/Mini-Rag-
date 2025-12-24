@@ -1,0 +1,10 @@
+from enum import Enum
+
+class LLMEnums(Enum):
+    OPENAI = "OPENAI"
+    COHERE = "COHERE"
+    
+class OpenAIEnums(Enum):
+    SYSTYM = "system"
+    USER = "user"
+    ASSISTANT = "assistant"
