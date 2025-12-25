@@ -1,0 +1,34 @@
+from .LLMEnums import LLMEnums
+from .providers import OpenAIProvider, CoHereProvider, GoogleProvider
+
+class LLMProviderFactory:
+    def __init__(self, config: dict):
+        self.config = config
+        
+    def create(self, provider: str):
+        if provider == LLMEnums.OPENAI.value:
+            return OpenAIProvider(
+                apikey=self.config.OPENAI_API_KEY,
+                api_url=self.config.OPENAI_API_URL,
+                default_input_max_characters= self.config.DEFAULT_INPUT_MAX_CHARACTERS,
+                default_generation_max_output_tokens= self.config.GENERATION_DEFAULT_MAX_OUTPUT_TOKENS,
+                default_generation_temperature= self.config.GENERATION_DEFAULT_TEMPERATURE,
+                )
+        
+        if provider == LLMEnums.COHERE.value:
+            return CoHereProvider(
+                apikey=self.config.COHERE_API_KEY,
+                default_input_max_characters= self.config.DEFAULT_INPUT_MAX_CHARACTERS,
+                default_generation_max_output_tokens= self.config.GENERATION_DEFAULT_MAX_OUTPUT_TOKENS,
+                default_generation_temperature= self.config.GENERATION_DEFAULT_TEMPERATURE,
+                )
+        
+        if provider == LLMEnums.GOOGLE.value:
+            return GoogleProvider(
+                apikey=self.config.GOOGLE_API_KEY,
+                default_input_max_characters= self.config.DEFAULT_INPUT_MAX_CHARACTERS,
+                default_generation_max_output_tokens= self.config.GENERATION_DEFAULT_MAX_OUTPUT_TOKENS,
+                default_generation_temperature= self.config.GENERATION_DEFAULT_TEMPERATURE,
+                )
+            
+        return None

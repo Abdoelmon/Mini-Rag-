@@ -7,7 +7,7 @@ class OpenAIProvider(LLMInterface):
     def __init__(self, apikey: str, api_url: str = None, 
                  default_input_max_characters: int = 1000,
                  default_generation_max_output_tokens: int = 1000,
-                 default_generation_temperature: float = 0.1,):
+                 default_generation_temperature: float = 0.1):
         self.apikey = apikey
         self.api_url = api_url
         self.default_input_max_characters = default_input_max_characters
