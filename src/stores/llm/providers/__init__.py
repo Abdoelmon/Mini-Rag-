@@ -1,2 +1,2 @@
 from .CoHereProvider import CoHereProvider
-from .OPenAIProvider import OpenAIProvider
+from .OpenAIProvider import OpenAIProvider

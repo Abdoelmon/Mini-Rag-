@@ -12,3 +12,4 @@ cohere==5.20.1
 google-genai==1.56.0
 google==3.0.0
 qdrant-client==1.16.2
+langchain_community

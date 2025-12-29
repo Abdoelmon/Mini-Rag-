@@ -1,5 +1,6 @@
 from enum import Enum
 
-class ProcessingEnum(str, Enum):
-    TEXT = "txt"
-    PDF = "pdf"
+class ProcessingEnum(Enum):
+
+    TXT = ".txt"
+    PDF = ".pdf"
