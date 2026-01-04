@@ -7,7 +7,7 @@ class VectorDBEnums(Enum):
 class DistanceMethodEnums(Enum):
     COSINE = "cosine"
     DOT = "dot"
-    
+
 class PgVectorTableSchemeEnums(Enum):
     ID = 'id'
     TEXT = 'text'

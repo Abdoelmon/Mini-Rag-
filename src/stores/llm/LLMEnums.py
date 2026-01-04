@@ -3,6 +3,13 @@ from enum import Enum
 class LLMEnums(Enum):
     OPENAI = "OPENAI"
     COHERE = "COHERE"
+    HUGGINGFACE = "huggingface"
+    GEMINI = "gemini"
+    
+class GeminiEnums(Enum):
+    SYSTEM = "system"
+    USER = "user"
+    ASSISTANT = "assistant"
 
 class OpenAIEnums(Enum):
     SYSTEM = "system"
