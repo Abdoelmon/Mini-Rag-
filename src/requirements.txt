@@ -22,6 +22,10 @@ sentence_transformers
 transformers
 google-genai
 
+# Monitoring and metrics
+prometheus-client==0.21.1
+starlette-exporter==0.23.0
+fastapi-health==0.4.0
 
 
 
